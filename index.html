@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tina's Piano Academy | أكاديمية تينا للبيانو</title>
+<meta name="description" content="Professional piano lessons for all ages in Alexandria, Egypt."/>
+<meta property="og:title" content="Tina's Piano Academy | أكاديمية تينا للبيانو"/>
+<meta property="og:description" content="Where Every Key Tells a Story · Alexandria 🎹"/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans','Segoe UI',sans-serif;background:#F8F4EE;color:#1A1714;font-size:14px;}
+:root{--black:#1A1714;--gold:#C4973A;--rose:#C97B7B;--muted:#7A7068;--light:#EDE8E0;--white:#fff;--green:#5C9A6E;}
+
+/* NAV */
+nav{background:var(--black);display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:58px;position:sticky;top:0;z-index:100;}
+.logo{font-family:Georgia,serif;font-size:19px;color:#fff;letter-spacing:3px;font-weight:300;cursor:default;user-select:none;}
+.logo span{color:var(--gold);font-style:italic;}
+.nav-tabs{display:flex;gap:4px;}
+.nav-tab{padding:8px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;border-radius:2px;background:transparent;color:var(--muted);font-family:inherit;transition:all .2s;}
+.nav-tab.active{background:var(--gold);color:var(--black);}
+
+/* PAGES */
+.page{display:none;}.page.active{display:block;}
+
+/* HERO */
+.hero{background:var(--black);padding:72px 32px;text-align:center;}
+.hero-keys{display:flex;justify-content:center;gap:3px;margin-bottom:36px;position:relative;}
+.key-w{width:27px;height:98px;background:#F8F4EE;border-radius:0 0 4px 4px;box-shadow:0 4px 10px rgba(0,0,0,.5);display:inline-block;}
+.key-w.gold{background:linear-gradient(to bottom,#E8C96A,#C4973A);}
+.key-b{width:17px;height:60px;background:var(--black);border:1.5px solid #444;border-radius:0 0 3px 3px;margin:0 -8px;z-index:2;position:relative;display:inline-block;}
+.hero-title{font-family:Georgia,serif;font-size:52px;font-weight:300;color:#fff;letter-spacing:6px;line-height:1.1;}
+.hero-title span{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:11px;letter-spacing:4px;color:var(--muted);margin-top:10px;text-transform:uppercase;}
+.hero-tag{color:var(--rose);font-family:Georgia,serif;font-style:italic;font-size:19px;margin-top:18px;}
+.hero-tag-ar{color:var(--rose);font-size:17px;margin-top:6px;}
+.hero-btns{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap;}
+
+/* BUTTONS */
+.btn{padding:10px 22px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;border-radius:2px;font-family:inherit;font-weight:500;color:#fff;transition:opacity .2s;}
+.btn:hover{opacity:.85;}
+.btn-gold{background:var(--gold);color:var(--black);}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.btn-dark{background:var(--black);color:#fff;}
+.btn-green{background:var(--green);}
+.btn-ghost{background:var(--light);color:var(--muted);}
+.btn-lg{padding:13px 32px;font-size:12px;}
+.btn-full{width:100%;padding:13px;}
+
+/* SECTION */
+.section{max-width:880px;margin:0 auto;padding:56px 28px;}
+.s-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+.s-title{font-family:Georgia,serif;font-size:34px;margin-bottom:4px;}
+.s-title-ar{font-size:20px;color:var(--muted);direction:rtl;text-align:right;margin-bottom:24px;font-family:Georgia,serif;}
+.divider{width:40px;height:2px;background:var(--gold);margin:14px 0 28px;}
+
+/* CARDS */
+.card{background:#fff;border-radius:2px;padding:22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.level-card{background:#fff;border-radius:2px;padding:18px 18px 18px 0;display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;}
+.level-num{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Georgia,serif;font-size:20px;flex-shrink:0;}
+
+/* WHY SECTION */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;}
+.why-item{padding:22px 14px;border:1px solid rgba(196,151,58,.2);text-align:center;}
+.why-icon{font-size:26px;margin-bottom:7px;}
+.why-en{color:#fff;font-size:13px;font-weight:500;}
+.why-ar{color:var(--muted);font-size:11px;margin-top:3px;direction:rtl;}
+
+/* FORM */
+.form-group{margin-bottom:16px;}
+label.lbl{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+input,select,textarea{width:100%;padding:10px 13px;border:1px solid #DDD8D0;border-radius:2px;font-size:14px;font-family:inherit;background:#fff;box-sizing:border-box;outline:none;}
+textarea{min-height:80px;resize:vertical;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:600px){.grid2{grid-template-columns:1fr;}}
+
+/* BADGE */
+.badge{display:inline-block;padding:3px 10px;font-size:11px;border-radius:20px;}
+
+/* PROGRESS */
+.progress-wrap{background:#EDE8E0;border-radius:4px;height:6px;overflow:hidden;}
+.progress-bar{height:100%;border-radius:4px;transition:width .5s;}
+
+/* STARS */
+.stars span{font-size:20px;cursor:pointer;transition:color .1s;}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;background:var(--black);color:#fff;padding:13px 22px;border-left:4px solid var(--gold);font-size:13px;z-index:999;border-radius:2px;box-shadow:0 4px 20px rgba(0,0,0,.2);display:none;}
+
+/* TABS */
+.tabs{background:#fff;border-bottom:1px solid #EDE8E0;display:flex;overflow-x:auto;}
+.tab-btn{padding:13px 18px;border:none;background:transparent;cursor:pointer;font-size:13px;font-family:inherit;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.tab-btn.active{color:var(--black);border-bottom-color:var(--gold);}
+.tab-pane{display:none;padding:28px;max-width:880px;}
+.tab-pane.active{display:block;}
+
+/* DASHBOARD STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-box{background:rgba(255,255,255,.06);padding:18px;border-top:3px solid;}
+.stat-num{font-family:Georgia,serif;font-size:34px;line-height:1;}
+.stat-lbl{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:5px;}
+
+/* STUDENT LIST */
+.student-card{background:#fff;border-radius:2px;padding:14px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:box-shadow .2s;}
+.student-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.1);}
+.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:19px;color:#fff;flex-shrink:0;}
+
+/* FILTERS */
+.filters{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.filters input,.filters select{width:auto;flex:1;min-width:140px;}
+
+/* PROFILE HEADER */
+.profile-header{background:var(--black);padding:28px;color:#fff;}
+.profile-avatar{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:26px;color:#fff;flex-shrink:0;}
+.status-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+
+/* CERT CARD */
+.cert-card{background:linear-gradient(135deg,#FFFDF6,#FFF);border:1px solid rgba(196,151,58,.3);border-radius:2px;padding:18px;display:flex;align-items:center;gap:18px;margin-bottom:10px;}
+
+/* FOOTER */
+footer{background:var(--black);padding:18px 28px;text-align:center;border-top:1px solid #2A2520;}
+
+/* SUCCESS */
+.success-box{text-align:center;padding:44px 28px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" id="logo">TINA<span>'S</span> PIANO</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">الرئيسية</button>
+    <button class="nav-tab" onclick="showPage('enroll')">تسجيل</button>
+    <button class="nav-tab" id="dash-tab" style="display:none" onclick="showPage('dashboard')">Dashboard</button>
+  </div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-keys">
+      <div class="key-w"></div><div class="key-b"></div>
+      <div class="key-w gold"></div><div class="key-b"></div>
+      <div class="key-w"></div><div class="key-w"></div>
+      <div class="key-b"></div><div class="key-w"></div>
+      <div class="key-b"></div><div class="key-w"></div>
+      <div class="key-b"></div><div class="key-w"></div>
+    </div>
+    <div class="hero-title">TINA<span>'S</span> PIANO</div>
+    <div class="hero-sub">Academy · Alexandria · Egypt</div>
+    <div class="hero-tag">Where Every Key Tells a Story</div>
+    <div class="hero-tag-ar">حيث تحكي كل نغمة قصّتها</div>
+    <div class="hero-btns">
+      <button class="btn btn-gold btn-lg" onclick="showPage('enroll')">سجّل الآن — Free Session 🎹</button>
+      <button class="btn btn-outline btn-lg" onclick="showPage('enroll')">Enroll Now</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <span class="s-label">Our Curriculum</span>
+    <div class="s-title">5 Levels of Mastery</div>
+    <div class="s-title-ar">٥ مستويات من البداية للاحتراف</div>
+    <div class="divider"></div>
+    <div id="levels-list"></div>
+  </div>
+
+  <div style="background:var(--black);padding:56px 28px;">
+    <div style="max-width:880px;margin:0 auto;text-align:center;">
+      <div style="font-family:Georgia,serif;font-size:30px;color:#fff;margin-bottom:28px;">ليه أكاديمية تينا؟</div>
+      <div class="why-grid">
+        <div class="why-item"><div class="why-icon">🎯</div><div class="why-en">Placement Test</div><div class="why-ar">تحديد المستوى المجاني</div></div>
+        <div class="why-item"><div class="why-icon">📋</div><div class="why-en">Structured Plan</div><div class="why-ar">منهج واضح</div></div>
+        <div class="why-item"><div class="why-icon">🎓</div><div class="why-en">Certificates</div><div class="why-ar">شهادات حقيقية</div></div>
+        <div class="why-item"><div class="why-icon">🎪</div><div class="why-en">Mini Recitals</div><div class="why-ar">حفلات كل ٣ شهور</div></div>
+        <div class="why-item"><div class="why-icon">⭐</div><div class="why-en">Gold Stars</div><div class="why-ar">نجوم تحفيزية</div></div>
+        <div class="why-item"><div class="why-icon">❤️</div><div class="why-en">Personal Care</div><div class="why-ar">اهتمام شخصي</div></div>
+      </div>
+      <button class="btn btn-gold btn-lg" style="margin-top:36px;" onclick="showPage('enroll')">ابدأ رحلتك — Start Today</button>
+    </div>
+  </div>
+  <footer>
+    <div style="color:var(--gold);font-size:11px;letter-spacing:3px;">TINA'S PIANO ACADEMY · ALEXANDRIA · EGYPT</div>
+    <div style="color:var(--muted);font-size:10px;margin-top:3px;">@TinasPianoAlex</div>
+  </footer>
+</div>
+
+<!-- ══ ENROLL ══ -->
+<div id="page-enroll" class="page">
+  <div class="section">
+    <span class="s-label">Join the Academy</span>
+    <div class="s-title">Enroll Your Child</div>
+    <div class="s-title-ar">سجّل طفلك معنا</div>
+    <div class="divider"></div>
+    <div id="enroll-form-wrap"></div>
+  </div>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div id="page-login" class="page">
+  <div style="max-width:340px;margin:90px auto;padding:0 28px;">
+    <div class="card" style="border:1px solid #EDE8E0;">
+      <div style="text-align:center;margin-bottom:22px;font-family:Georgia,serif;font-size:22px;">🎹</div>
+      <div class="form-group">
+        <input type="password" id="pw-input" placeholder="••••••••" autocomplete="off" style="letter-spacing:4px;" onkeydown="if(event.key==='Enter')tryLogin()"/>
+        <div id="pw-err" style="color:var(--rose);font-size:12px;margin-top:5px;text-align:center;display:none;">❌</div>
+      </div>
+      <button class="btn btn-dark btn-full" onclick="tryLogin()">→</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="page-dashboard" class="page">
+  <div id="dash-content"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const LEVELS=[
+  {id:1,en:"Tiny Keys",ar:"أصابع صغيرة",color:"#C4973A",desc:"Ages 4–7 · First touch"},
+  {id:2,en:"Rising Notes",ar:"نغمات صاعدة",color:"#B07A5A",desc:"Beginner · Reading music"},
+  {id:3,en:"Harmonic Journey",ar:"رحلة الألحان",color:"#7A9B8A",desc:"Intermediate · Theory"},
+  {id:4,en:"Grand Performer",ar:"العازف المتقدم",color:"#8A7AB0",desc:"Advanced · Stage ready"},
+  {id:5,en:"Maestro",ar:"المايسترو",color:"#C97B7B",desc:"Elite · Composition"},
+];
+const PIECES={
+  1:["Twinkle Twinkle","Mary Had a Little Lamb","Hot Cross Buns","Ode to Joy (simple)","Jingle Bells"],
+  2:["Für Elise (intro)","Minuet in G","Canon in D (simplified)","Amazing Grace","Clocks - Coldplay"],
+  3:["Moonlight Sonata (Mvt 1)","Für Elise (full)","River Flows in You","La Vie en Rose","Clair de Lune (intro)"],
+  4:["Moonlight Sonata (full)","Fantasie Impromptu","Nocturne Op.9 No.2","Rondo Alla Turca","Maple Leaf Rag"],
+  5:["Ballade No.1 - Chopin","La Campanella - Liszt","Rhapsody in Blue","Original Composition","Concerto Mvt 1"],
+};
+const CERTS={1:"Tiny Keys Certificate",2:"Rising Notes Certificate",3:"Harmonic Journey Certificate",4:"Grand Performer Certificate",5:"Maestro Diploma"};
+const PASS="tina2026";
+const SK="tinas_v4";
+const SA={pending:"في الانتظار",active:"نشط",paused:"موقف مؤقتاً",graduated:"تخرج"};
+const SC={pending:"#B07A5A",active:"#5C9A6E",paused:"#7A7068",graduated:"#C4973A"};
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function loadDB(){try{const r=localStorage.getItem(SK);if(r)return JSON.parse(r);}catch{}return{students:[]};}
+function saveDB(d){try{localStorage.setItem(SK,JSON.stringify(d));}catch{}}
+let DB=loadDB();
+let auth=false;
+let logoClicks=0,lastClick=0;
+let currentStudent=null;
+
+// ── TOAST ─────────────────────────────────────────────────────────
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.style.display='block';
+  setTimeout(()=>el.style.display='none',2600);
+}
+
+// ── PAGES ─────────────────────────────────────────────────────────
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const tabs={home:0,enroll:1,dashboard:2};
+  const allTabs=document.querySelectorAll('.nav-tab:not(#dash-tab)');
+  if(p==='home') allTabs[0].classList.add('active');
+  if(p==='enroll') allTabs[1].classList.add('active');
+  if(p==='dashboard'){document.getElementById('dash-tab').classList.add('active');renderDashboard();}
+  if(p==='enroll') renderEnrollForm();
+  window.scrollTo(0,0);
+}
+
+// ── LOGO SECRET ───────────────────────────────────────────────────
+document.getElementById('logo').addEventListener('click',function(){
+  const now=Date.now();
+  logoClicks=(now-lastClick<800)?logoClicks+1:1;
+  lastClick=now;
+  if(logoClicks>=5){logoClicks=0;auth?showPage('dashboard'):showPage('login');}
+  else showPage('home');
+});
+
+// ── LOGIN ─────────────────────────────────────────────────────────
+function tryLogin(){
+  const pw=document.getElementById('pw-input').value;
+  const err=document.getElementById('pw-err');
+  if(pw===PASS){auth=true;document.getElementById('dash-tab').style.display='';document.getElementById('pw-input').value='';err.style.display='none';showPage('dashboard');}
+  else{err.style.display='block';document.getElementById('pw-input').value='';}
+}
+
+// ── HOME LEVELS ───────────────────────────────────────────────────
+function renderHomeLevels(){
+  const el=document.getElementById('levels-list');
+  el.innerHTML=LEVELS.map(lv=>`
+    <div class="level-card">
+      <div class="level-num" style="background:${lv.color}">${lv.id}</div>
+      <div>
+        <div style="font-family:Georgia,serif;font-size:19px;">${lv.en} <span style="color:var(--muted);font-size:15px;">— ${lv.ar}</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">${lv.desc}</div>
+        <span class="badge" style="background:${lv.color}22;color:${lv.color};border:1px solid ${lv.color}44;margin-top:7px;">🎓 ${CERTS[lv.id]}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ── ENROLL FORM ───────────────────────────────────────────────────
+function renderEnrollForm(){
+  document.getElementById('enroll-form-wrap').innerHTML=`
+    <div class="card">
+      <div style="font-family:Georgia,serif;font-size:22px;margin-bottom:4px;">Enrollment Form</div>
+      <div style="direction:rtl;color:var(--muted);margin-bottom:22px;font-size:15px;">استمارة التسجيل — الحصة الأولى مجانية</div>
+      <div class="grid2">
+        <div class="form-group"><label class="lbl">اسم الطالب (عربي) *</label><input id="f-nameAr" placeholder="محمد أحمد"/></div>
+        <div class="form-group"><label class="lbl">Student Name (English)</label><input id="f-nameEn" placeholder="Mohamed Ahmed"/></div>
+        <div class="form-group"><label class="lbl">السن / Age *</label><input id="f-age" type="number" placeholder="8" min="3" max="60"/></div>
+        <div class="form-group"><label class="lbl">رقم الهاتف / Phone *</label><input id="f-phone" placeholder="01xxxxxxxxx"/></div>
+        <div class="form-group"><label class="lbl">اسم ولي الأمر</label><input id="f-parent" placeholder="أحمد محمد"/></div>
+        <div class="form-group"><label class="lbl">البريد الإلكتروني</label><input id="f-email" type="email" placeholder="example@email.com"/></div>
+      </div>
+      <div class="form-group"><label class="lbl">الخبرة الموسيقية</label>
+        <select id="f-exp">
+          <option value="none">مبتدئ — لا توجد خبرة / No experience</option>
+          <option value="some">بعض الخبرة / Some experience</option>
+          <option value="intermediate">متوسط / Intermediate</option>
+          <option value="advanced">متقدم / Advanced</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="lbl">هدفك من تعلم البيانو</label>
+        <textarea id="f-goals" placeholder="مثال: بحب الموسيقى وعايز أعزف لأهلي..."></textarea>
+      </div>
+      <button class="btn btn-gold btn-full" onclick="submitEnroll()">تسجيل الآن — Free Placement Session 🎹</button>
+    </div>`;
+}
+
+function submitEnroll(){
+  const nameAr=document.getElementById('f-nameAr').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const age=document.getElementById('f-age').value.trim();
+  if(!nameAr||!phone||!age){alert('يرجى تعبئة الاسم والسن والهاتف');return;}
+  const student={
+    id:uid(),nameAr,
+    nameEn:document.getElementById('f-nameEn').value.trim(),
+    age,phone,
+    parentName:document.getElementById('f-parent').value.trim(),
+    email:document.getElementById('f-email').value.trim(),
+    experience:document.getElementById('f-exp').value,
+    goals:document.getElementById('f-goals').value.trim(),
+    enrolledAt:new Date().toISOString(),
+    status:'pending',assignedLevel:null,
+    pieces:[],notes:[],sessions:[],certificates:[],certificates_date:{}
+  };
+  DB.students.push(student);saveDB(DB);
+  document.getElementById('enroll-form-wrap').innerHTML=`
+    <div class="card success-box">
+      <div style="font-size:44px;margin-bottom:14px;">🎹</div>
+      <div style="font-family:Georgia,serif;font-size:24px;color:var(--gold);margin-bottom:8px;">تم التسجيل بنجاح!</div>
+      <div style="color:var(--muted);font-size:13px;margin-bottom:6px;">Enrollment submitted successfully</div>
+      <div style="font-size:13px;color:var(--muted);">تينا هتتواصل معاكم خلال 48 ساعة لتحديد موعد الحصة التجريبية المجانية.</div>
+      <button class="btn btn-gold" style="margin-top:22px;" onclick="renderEnrollForm()">تسجيل طالب آخر</button>
+    </div>`;
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────
+function renderDashboard(){
+  const students=DB.students;
+  const pending=students.filter(s=>s.status==='pending').length;
+  const active=students.filter(s=>s.status==='active').length;
+  const graduated=students.filter(s=>s.status==='graduated').length;
+  document.getElementById('dash-content').innerHTML=`
+    <div style="background:var(--black);padding:28px;">
+      <div style="max-width:880px;margin:0 auto;">
+        <div style="font-family:Georgia,serif;font-size:22px;color:#fff;margin-bottom:22px;">لوحة تحكم تينا — <span style="color:var(--gold);">Dashboard</span></div>
+        <div class="stats-grid">
+          <div class="stat-box" style="border-top-color:var(--gold);"><div class="stat-num" style="color:var(--gold);">${students.length}</div><div class="stat-lbl">إجمالي الطلاب</div></div>
+          <div class="stat-box" style="border-top-color:#B07A5A;"><div class="stat-num" style="color:#B07A5A;">${pending}</div><div class="stat-lbl">في الانتظار</div></div>
+          <div class="stat-box" style="border-top-color:var(--green);"><div class="stat-num" style="color:var(--green);">${active}</div><div class="stat-lbl">نشطون</div></div>
+          <div class="stat-box" style="border-top-color:var(--rose);"><div class="stat-num" style="color:var(--rose);">${graduated}</div><div class="stat-lbl">تخرجوا</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:880px;margin:0 auto;padding:28px;">
+      <div class="filters">
+        <input type="text" id="dash-q" placeholder="🔍 ابحث بالاسم أو الهاتف..." oninput="filterStudents()"/>
+        <select id="dash-fs" onchange="filterStudents()">
+          <option value="all">كل الحالات</option>
+          <option value="pending">انتظار</option><option value="active">نشط</option>
+          <option value="paused">موقف</option><option value="graduated">تخرج</option>
+        </select>
+        <select id="dash-fl" onchange="filterStudents()">
+          <option value="all">كل المستويات</option>
+          ${LEVELS.map(l=>`<option value="${l.id}">${l.id}. ${l.en}</option>`).join('')}
+        </select>
+      </div>
+      <div id="students-list"></div>
+    </div>`;
+  filterStudents();
+}
+
+function filterStudents(){
+  const q=(document.getElementById('dash-q')||{}).value||'';
+  const fs=(document.getElementById('dash-fs')||{}).value||'all';
+  const fl=(document.getElementById('dash-fl')||{}).value||'all';
+  const filtered=DB.students.filter(st=>{
+    const mq=!q||st.nameAr?.includes(q)||st.nameEn?.toLowerCase().includes(q.toLowerCase())||st.phone?.includes(q);
+    const ms=fs==='all'||st.status===fs;
+    const ml=fl==='all'||String(st.assignedLevel)===fl;
+    return mq&&ms&&ml;
+  });
+  const el=document.getElementById('students-list');
+  if(!el)return;
+  if(filtered.length===0){
+    el.innerHTML=`<div style="text-align:center;padding:60px 0;color:var(--muted);">${DB.students.length===0?'لا يوجد طلاب بعد — انتظر تسجيلات جديدة! 🎹':'لا توجد نتائج'}</div>`;
+    return;
+  }
+  el.innerHTML=filtered.map(st=>{
+    const lv=LEVELS.find(l=>l.id===st.assignedLevel);
+    const lc=lv?.color||'#7A7068';
+    const pcs=PIECES[st.assignedLevel]||[];
+    const pct=pcs.length?Math.round(((st.pieces||[]).length/pcs.length)*100):0;
+    return `<div class="student-card" onclick="openProfile('${st.id}')">
+      <div class="avatar" style="background:${lc}">${(st.nameAr||st.nameEn||'?')[0]}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:500;font-size:14px;">${st.nameAr} <span style="color:var(--muted);font-weight:400;font-size:12px;">${st.nameEn?'/ '+st.nameEn:''}</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">${st.age} سنة · ${st.phone}</div>
+        ${lv?`<div style="margin-top:5px;"><div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;background:${lc};"></div></div><div style="font-size:10px;color:var(--muted);margin-top:2px;">${lv.en} · ${pct}%</div></div>`:''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+        <span class="badge" style="background:${SC[st.status]||'#7A7068'}22;color:${SC[st.status]||'#7A7068'};border:1px solid ${SC[st.status]||'#7A7068'}44;">${SA[st.status]||st.status}</span>
+        <span style="font-size:10px;color:var(--muted);">${(st.certificates||[]).length} شهادة · ${(st.sessions||[]).length} حصة</span>
+      </div>
+      <div style="color:var(--muted);font-size:16px;">›</div>
+    </div>`;
+  }).join('');
+}
+
+// ── PROFILE ───────────────────────────────────────────────────────
+function openProfile(id){
+  currentStudent=DB.students.find(s=>s.id===id);
+  if(!currentStudent)return;
+  renderProfile();
+}
+
+function saveStudent(){
+  DB.students=DB.students.map(s=>s.id===currentStudent.id?currentStudent:s);
+  saveDB(DB);toast('✓ تم الحفظ');
+}
+
+function renderProfile(){
+  const st=currentStudent;
+  const lv=LEVELS.find(l=>l.id===st.assignedLevel);
+  const lc=lv?.color||'#C4973A';
+  document.getElementById('dash-content').innerHTML=`
+    <div class="profile-header">
+      <button onclick="renderDashboard()" style="background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:12px;margin-bottom:18px;font-family:inherit;">← العودة للداشبورد</button>
+      <div style="display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;">
+        <div class="profile-avatar" style="background:${lc}">${(st.nameAr||st.nameEn||'?')[0]}</div>
+        <div style="flex:1;">
+          <div style="font-family:Georgia,serif;font-size:26px;font-weight:300;">${st.nameAr}</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">${st.nameEn||''} · ${st.age} yrs · ${st.phone}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge" style="background:${SC[st.status]||'#7A7068'}22;color:${SC[st.status]||'#7A7068'};border:1px solid ${SC[st.status]||'#7A7068'}44;">${SA[st.status]||st.status}</span>
+            ${lv?`<span class="badge" style="background:${lc}22;color:${lc};border:1px solid ${lc}44;">${lv.en} — ${lv.ar}</span>`:''}
+            ${(st.certificates||[]).map(c=>`<span class="badge" style="background:#C4973A22;color:#C4973A;border:1px solid #C4973A44;">🎓 ${c}</span>`).join('')}
+          </div>
+          <div class="status-btns">
+            ${['pending','active','paused','graduated'].map(s2=>`<button class="btn ${st.status===s2?'btn-gold':'btn-ghost'}" style="font-size:10px;padding:5px 10px;" onclick="setStatus('${s2}')">${SA[s2]}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('overview',this)">نظرة عامة</button>
+      <button class="tab-btn" onclick="switchTab('pieces',this)">القطع</button>
+      <button class="tab-btn" onclick="switchTab('sessions',this)">الحصص</button>
+      <button class="tab-btn" onclick="switchTab('notes',this)">الملاحظات</button>
+      <button class="tab-btn" onclick="switchTab('certs',this)">الشهادات</button>
+    </div>
+    <div id="tab-overview" class="tab-pane active"></div>
+    <div id="tab-pieces" class="tab-pane"></div>
+    <div id="tab-sessions" class="tab-pane"></div>
+    <div id="tab-notes" class="tab-pane"></div>
+    <div id="tab-certs" class="tab-pane"></div>`;
+  renderTabOverview();
+}
+
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='overview')renderTabOverview();
+  if(name==='pieces')renderTabPieces();
+  if(name==='sessions')renderTabSessions();
+  if(name==='notes')renderTabNotes();
+  if(name==='certs')renderTabCerts();
+}
+
+function setStatus(s){currentStudent.status=s;saveStudent();renderProfile();}
+
+function renderTabOverview(){
+  const st=currentStudent;
+  const lv=LEVELS.find(l=>l.id===st.assignedLevel);
+  const lc=lv?.color||'#C4973A';
+  const pcs=PIECES[st.assignedLevel]||[];
+  const pct=pcs.length?Math.round(((st.pieces||[]).length/pcs.length)*100):0;
+  const expMap={none:'مبتدئ',some:'بعض الخبرة',intermediate:'متوسط',advanced:'متقدم'};
+  document.getElementById('tab-overview').innerHTML=`
+    <div class="grid2">
+      <div class="card" style="margin-bottom:0;">
+        <div style="font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;">معلومات الطالب</div>
+        ${[['الخبرة',expMap[st.experience]||st.experience],['ولي الأمر',st.parentName||'—'],['البريد',st.email||'—'],['التسجيل',new Date(st.enrolledAt).toLocaleDateString('ar-EG')],['الهدف',st.goals||'—']].map(([k,v])=>`
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F0EBE3;font-size:13px;">
+          <span style="color:var(--muted);">${k}</span><span style="font-weight:500;text-align:right;max-width:60%;">${v}</span>
+        </div>`).join('')}
+      </div>
+      <div>
+        <div class="card">
+          <div style="font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;">تحديد المستوى</div>
+          <select onchange="setLevel(this.value)">
+            <option value="">-- اختر المستوى --</option>
+            ${LEVELS.map(l=>`<option value="${l.id}" ${st.assignedLevel===l.id?'selected':''}>${l.id}. ${l.en} — ${l.ar}</option>`).join('')}
+          </select>
+          ${lv?`<div style="margin-top:18px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:12px;color:var(--muted);">تقدم القطع</span>
+              <span style="font-size:13px;font-weight:600;color:${lc};">${pct}%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;background:${lc};"></div></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;">${(st.pieces||[]).length} / ${pcs.length} قطعة</div>
+          </div>`:''}
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div style="font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;">إحصائيات</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            ${[['الحصص',(st.sessions||[]).length],['القطع',(st.pieces||[]).length],['الشهادات',(st.certificates||[]).length]].map(([l,v])=>`
+            <div style="text-align:center;">
+              <div style="font-family:Georgia,serif;font-size:26px;color:var(--gold);">${v}</div>
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;">${l}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function setLevel(v){
+  currentStudent.assignedLevel=parseInt(v)||null;
+  currentStudent.status=v?'active':'pending';
+  saveStudent();renderTabOverview();
+}
+
+function renderTabPieces(){
+  const st=currentStudent;
+  const lv=LEVELS.find(l=>l.id===st.assignedLevel);
+  const lc=lv?.color||'#C4973A';
+  const pcs=PIECES[st.assignedLevel]||[];
+  const pct=pcs.length?Math.round(((st.pieces||[]).length/pcs.length)*100):0;
+  if(!st.assignedLevel){
+    document.getElementById('tab-pieces').innerHTML=`<div style="color:var(--muted);padding:40px 0;text-align:center;">حدد مستوى الطالب أولاً من "نظرة عامة"</div>`;return;
+  }
+  document.getElementById('tab-pieces').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <div><div style="font-family:Georgia,serif;font-size:18px;">${lv.en} — القطع الموسيقية</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">${(st.pieces||[]).length} من ${pcs.length}</div></div>
+      <div style="font-family:Georgia,serif;font-size:26px;color:${lc};">${pct}%</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;background:${lc};"></div></div>
+    <div style="margin-top:20px;display:grid;gap:8px;">
+      ${pcs.map(piece=>{
+        const done=(st.pieces||[]).includes(piece);
+        return `<div onclick="togglePiece('${piece.replace(/'/g,"\\'")}')" style="background:#fff;border-radius:2px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;border-left:4px solid ${done?lc:'#EDE8E0'};box-shadow:0 2px 10px rgba(0,0,0,.06);">
+          <div style="width:26px;height:26px;border-radius:50%;background:${done?lc:'#EDE8E0'};display:flex;align-items:center;justify-content:center;color:${done?'#fff':'var(--muted)'};font-size:13px;flex-shrink:0;">${done?'✓':'○'}</div>
+          <div style="flex:1;font-size:14px;color:${done?'var(--black)':'var(--muted)'};">${piece}</div>
+          ${done?`<span style="font-size:10px;color:${lc};letter-spacing:2px;">DONE ★</span>`:''}
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function togglePiece(piece){
+  const p=currentStudent.pieces||[];
+  currentStudent.pieces=p.includes(piece)?p.filter(x=>x!==piece):[...p,piece];
+  saveStudent();renderTabPieces();
+}
+
+function renderTabSessions(){
+  const st=currentStudent;
+  const sessions=[...(st.sessions||[])].reverse();
+  document.getElementById('tab-sessions').innerHTML=`
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-family:Georgia,serif;font-size:17px;margin-bottom:18px;">إضافة حصة جديدة</div>
+      <div class="grid2">
+        <div class="form-group"><label class="lbl">التاريخ</label><input type="date" id="ns-date"/></div>
+        <div class="form-group"><label class="lbl">المدة (دقيقة)</label><input type="number" id="ns-dur" placeholder="45"/></div>
+      </div>
+      <div class="form-group"><label class="lbl">موضوع الحصة</label><input id="ns-topic" placeholder="مثال: Für Elise — اليد اليمنى"/></div>
+      <div class="form-group"><label class="lbl">تقييم</label><div class="stars" id="ns-stars-display">${[1,2,3,4,5].map(n=>`<span onclick="setSessionRating(${n})" style="color:#DDD;">★</span>`).join('')}</div></div>
+      <div class="form-group"><label class="lbl">ملاحظات</label><textarea id="ns-notes" placeholder="ملاحظات الحصة..."></textarea></div>
+      <button class="btn btn-green" onclick="addSession()">حفظ الحصة</button>
+    </div>
+    ${sessions.length===0?'<div style="color:var(--muted);text-align:center;padding:40px;">لا توجد حصص بعد</div>':
+    sessions.map(se=>`
+      <div class="card" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+          <div><div style="font-weight:500;font-size:14px;">${se.topic}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${se.date}${se.duration?' · '+se.duration+' دقيقة':''}</div></div>
+          <div>${[1,2,3,4,5].map(n=>`<span style="color:${n<=se.rating?'#C4973A':'#DDD'};font-size:18px;">★</span>`).join('')}</div>
+        </div>
+        ${se.notes?`<div style="font-size:13px;color:#5A5450;margin-top:8px;padding:7px 11px;background:var(--light);border-radius:2px;">${se.notes}</div>`:''}
+      </div>`).join('')}`;
+}
+
+let sessionRating=0;
+function setSessionRating(n){
+  sessionRating=n;
+  const el=document.getElementById('ns-stars-display');
+  if(el) el.innerHTML=[1,2,3,4,5].map(i=>`<span onclick="setSessionRating(${i})" style="color:${i<=n?'#C4973A':'#DDD'};">★</span>`).join('');
+}
+
+function addSession(){
+  const date=document.getElementById('ns-date')?.value;
+  const topic=document.getElementById('ns-topic')?.value;
+  if(!date||!topic){alert('يرجى تعبئة التاريخ والموضوع');return;}
+  currentStudent.sessions=currentStudent.sessions||[];
+  currentStudent.sessions.push({id:uid(),date,duration:document.getElementById('ns-dur')?.value||'',topic,rating:sessionRating,notes:document.getElementById('ns-notes')?.value||''});
+  sessionRating=0;saveStudent();renderTabSessions();
+}
+
+function renderTabNotes(){
+  const st=currentStudent;
+  const notes=[...(st.notes||[])].reverse();
+  document.getElementById('tab-notes').innerHTML=`
+    <div class="card" style="margin-bottom:18px;">
+      <div style="font-family:Georgia,serif;font-size:17px;margin-bottom:14px;">إضافة ملاحظة</div>
+      <textarea id="note-input" placeholder="اكتبي ملاحظتك هنا..."></textarea>
+      <button class="btn btn-gold" style="margin-top:11px;" onclick="addNote()">إضافة ملاحظة</button>
+    </div>
+    ${notes.length===0?'<div style="color:var(--muted);text-align:center;padding:40px;">لا توجد ملاحظات بعد</div>':
+    notes.map(n=>`
+      <div class="card" style="border-left:3px solid var(--gold);margin-bottom:10px;">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:5px;">${n.date} · ${n.time}</div>
+        <div style="font-size:14px;line-height:1.8;">${n.text}</div>
+      </div>`).join('')}`;
+}
+
+function addNote(){
+  const text=document.getElementById('note-input')?.value?.trim();
+  if(!text)return;
+  currentStudent.notes=currentStudent.notes||[];
+  currentStudent.notes.push({id:uid(),text,date:new Date().toLocaleDateString('ar-EG'),time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})});
+  saveStudent();renderTabNotes();
+}
+
+function renderTabCerts(){
+  const st=currentStudent;
+  const lv=LEVELS.find(l=>l.id===st.assignedLevel);
+  const pcs=PIECES[st.assignedLevel]||[];
+  const pct=pcs.length?Math.round(((st.pieces||[]).length/pcs.length)*100):0;
+  const certs=st.certificates||[];
+  document.getElementById('tab-certs').innerHTML=`
+    ${lv?`<div class="card" style="margin-bottom:20px;display:flex;gap:18px;align-items:center;">
+      <div style="flex:1;">
+        <div style="font-family:Georgia,serif;font-size:17px;margin-bottom:4px;">منح شهادة المستوى الحالي</div>
+        <div style="font-size:13px;color:var(--muted);">${CERTS[st.assignedLevel]}</div>
+        ${pct<80?`<div style="font-size:12px;color:var(--rose);margin-top:5px;">⚠ الطالب أكمل ${pct}% فقط — يُنصح بـ 80%+</div>`:''}
+      </div>
+      <button class="btn ${pct>=80?'btn-gold':'btn-ghost'}" onclick="grantCert()">
+        ${certs.includes(CERTS[st.assignedLevel])?'✓ تم المنح':'منح الشهادة 🎓'}
+      </button>
+    </div>`:''}
+    ${certs.length===0?'<div style="color:var(--muted);text-align:center;padding:40px;">لا توجد شهادات بعد</div>':
+    certs.map(cert=>`
+      <div class="cert-card">
+        <div style="font-size:34px;">🎓</div>
+        <div>
+          <div style="font-family:Georgia,serif;font-size:17px;color:var(--gold);">${cert}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">ممنوحة ${st.certificates_date?.[cert]||''} · ${st.nameAr}</div>
+        </div>
+      </div>`).join('')}`;
+}
+
+function grantCert(){
+  const cert=CERTS[currentStudent.assignedLevel];
+  if(!cert)return;
+  if((currentStudent.certificates||[]).includes(cert)){toast('الشهادة ممنوحة مسبقاً');return;}
+  currentStudent.certificates=currentStudent.certificates||[];
+  currentStudent.certificates.push(cert);
+  currentStudent.certificates_date=currentStudent.certificates_date||{};
+  currentStudent.certificates_date[cert]=new Date().toLocaleDateString('ar-EG');
+  saveStudent();renderTabCerts();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+renderHomeLevels();
+renderEnrollForm();
+</script>
+</body>
+</html>
